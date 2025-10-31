@@ -12,10 +12,10 @@ return new class extends Migration {
     {
         Schema::create('materials', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('class_room_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('class_room_id')->constrained('class_rooms')->cascadeOnDelete();
             $table->string('title');
             $table->enum('type', ['video', 'pdf', 'doc', 'link']);
-            $table->string('conten_url');
+            $table->text('content_url')->nullable();
             $table->timestamps();
         });
     }

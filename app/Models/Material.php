@@ -13,4 +13,11 @@ class Material extends Model
         "content_url",
 
     ];
+
+    public function classRoom()
+    {
+        return $this->belongsTo(ClassRoom::class);
+    }
+
+
 }

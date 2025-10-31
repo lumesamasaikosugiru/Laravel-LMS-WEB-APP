@@ -12,4 +12,10 @@ class Department extends Model
         "description",
 
     ];
+
+
+    public function school()
+    {
+        return $this->belongsTo(School::class);
+    }
 }

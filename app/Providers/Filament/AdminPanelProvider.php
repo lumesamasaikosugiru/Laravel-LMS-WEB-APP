@@ -18,6 +18,8 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
+use \BezhanSalleh\FilamentShield\FilamentShieldPlugin;
+// use Filament\SpatieLaravelPermissionPlugin;
 
 class AdminPanelProvider extends PanelProvider
 {
@@ -41,6 +43,10 @@ class AdminPanelProvider extends PanelProvider
                 AccountWidget::class,
                 FilamentInfoWidget::class,
             ])
+            // ->plugins([
+            //     FilamentShieldPlugin::make() // ✅ perhatikan: tidak ada koma, tidak ada return bool
+            //         ->shouldRegisterNavigation(true),
+            // ])
             ->middleware([
                 EncryptCookies::class,
                 AddQueuedCookiesToResponse::class,
@@ -55,5 +61,6 @@ class AdminPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
             ]);
+
     }
 }
